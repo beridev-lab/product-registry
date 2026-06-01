@@ -1,0 +1,224 @@
+/* ── Shell (sticky below header) ────────────────────────────── */
+.navbar-shell {
+  position: sticky;
+  top: 67px;        /* header height */
+  z-index: 190;
+  background: var(--kastle-white);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 12px rgba(35, 31, 32, 0.07);
+}
+
+/* ── Breadcrumb row ─────────────────────────────────────────── */
+.navbar-breadcrumb {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: 44px;
+  background: var(--kastle-white);
+  overflow: hidden;
+}
+
+.breadcrumb-steps {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  overflow: hidden;
+}
+
+/*
+  Bookmark-arrow shapes using clip-path.
+
+  Each step is an arrow shape:
+    ┌──────────▷         (first: flat left, arrow right)
+    ▷──────────▷         (middle: notch left, arrow right)
+    ▷──────────┐         (last: notch left, flat right)
+
+  We achieve this with clip-path on every step, then negative
+  margin to make them overlap so arrows interlock.
+*/
+
+.bc-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.4rem 0 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  position: relative;
+  min-height: 44px;
+  letter-spacing: 0.02em;
+  /* default: middle shape */
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%, 14px 50%);
+  margin-left: -12px;
+  padding-left: 1.8rem;
+  transition: filter 0.15s;
+}
+
+/* First step: flat left side, arrow right */
+.bc-step.bc-pos-0 {
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%);
+  margin-left: 0;
+  padding-left: 1.1rem;
+}
+
+/* Last step: notch left, flat right */
+.bc-step.bc-last {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 14px 50%);
+}
+
+/* First AND last (only step): rectangle */
+.bc-step.bc-pos-0.bc-last {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  padding-left: 1.1rem;
+}
+
+/* Color: active step */
+.bc-step.bc-active {
+  background: var(--kastle-red);
+  color: #FFFFFF;
+  z-index: 3;
+}
+
+.bc-step.bc-active:hover {
+  filter: brightness(0.92);
+}
+
+/* Color: done (already-navigated) step */
+.bc-step.bc-done {
+  background: var(--kastle-charcoal);
+  color: var(--kastle-gray);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.bc-step.bc-done:hover {
+  color: #FFFFFF;
+  background: #3a3536;
+}
+
+/* ── Bookmark point (right-side status indicator) ─────────────
+   A red shape that visually "closes" the breadcrumb row on the
+   right, shaped like a bookmark: rectangle with a left-pointing
+   notch (◁━━━).
+───────────────────────────────────────────────────────────── */
+.navbar-bookmark-point {
+  background: var(--kastle-red);
+  display: flex;
+  align-items: center;
+  padding: 0 1.4rem 0 2rem;
+  clip-path: polygon(14px 0%, 100% 0%, 100% 100%, 14px 100%, 0% 50%);
+  margin-left: -12px;
+  flex-shrink: 0;
+  min-width: 120px;
+  z-index: 1;
+}
+
+.bookmark-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.navbar-clear {
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  background: transparent;
+  border: none;
+  color: var(--kastle-gray-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.navbar-clear:hover {
+  color: var(--kastle-red);
+}
+
+/* ── Expansion row ──────────────────────────────────────────── */
+.navbar-expansion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--kastle-gray-light);
+  border-top: 1px solid var(--border-color);
+  overflow: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navbar-expansion::-webkit-scrollbar {
+  display: none;
+}
+
+.expansion-hint {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--kastle-gray-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--border-color);
+}
+
+.expansion-options {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.exp-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--kastle-white);
+  border: 1px solid var(--border-color);
+  color: var(--kastle-charcoal);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.28rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.exp-option:hover {
+  border-color: var(--kastle-red);
+  color: var(--kastle-red);
+}
+
+.exp-option.active {
+  background: var(--kastle-red);
+  border-color: var(--kastle-red);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.exp-count {
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.exp-option.active .exp-count {
+  opacity: 0.85;
+}

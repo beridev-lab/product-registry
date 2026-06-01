@@ -1,0 +1,316 @@
+/* ── Header shell (sticky wrapper) ─────────────────────────── */
+.header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.app-header {
+  background: var(--kastle-charcoal);
+  border-bottom: 3px solid var(--kastle-red);
+  padding: 0 2rem;
+  box-shadow: 0 4px 20px rgba(35, 31, 32, 0.3);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.85rem 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Brand ──────────────────────────────────────────────────── */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: var(--kastle-red);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: white;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.brand-count {
+  font-size: 0.7rem;
+  color: var(--kastle-gray);
+  margin-top: 1px;
+}
+
+/* ── Search outer (holds input + dropdown) ───────────────────── */
+.search-outer {
+  width: 560px;
+  max-width: 100%;
+  position: relative;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(166, 166, 166, 0.25);
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.search-box.focused {
+  border-color: var(--kastle-red);
+  background: rgba(227, 27, 35, 0.06);
+  box-shadow: 0 0 0 3px rgba(227, 27, 35, 0.15);
+}
+
+.search-icon {
+  color: var(--kastle-gray);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.88rem;
+  color: #FFFFFF;
+  font-family: inherit;
+}
+
+.search-input::placeholder {
+  color: var(--kastle-gray-dark);
+}
+
+.search-clear {
+  background: rgba(166, 166, 166, 0.18);
+  border: none;
+  color: var(--kastle-gray);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.search-clear:hover {
+  background: var(--kastle-red);
+  color: #FFF;
+}
+
+/* ── Search dropdown ────────────────────────────────────────── */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--kastle-white);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--kastle-red);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 16px 48px rgba(35, 31, 32, 0.18);
+  overflow: hidden;
+  max-height: 480px;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.search-empty {
+  padding: 1.25rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.search-section {
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.4rem 0;
+}
+
+.search-section:last-child {
+  border-bottom: none;
+}
+
+.search-section-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--kastle-red);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.55rem 1.1rem 0.3rem;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 1.1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.1s;
+}
+
+.search-result-item:hover {
+  background: var(--kastle-red-light);
+}
+
+.sri-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sri-supercat {
+  background: var(--kastle-charcoal);
+  color: #FFF;
+}
+
+.sri-cat {
+  background: rgba(227, 27, 35, 0.12);
+  color: var(--kastle-red);
+  border: 1px solid rgba(227, 27, 35, 0.25);
+}
+
+.sri-product {
+  background: var(--kastle-gray-light);
+  color: var(--kastle-gray-dark);
+  border: 1px solid var(--border-color);
+}
+
+.sri-label {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--kastle-charcoal);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sri-meta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sri-count {
+  font-size: 0.7rem;
+  color: var(--kastle-gray);
+  background: var(--kastle-gray-light);
+  padding: 0.1rem 0.45rem;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sri-price {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--kastle-charcoal);
+  flex-shrink: 0;
+}
+
+.search-hl {
+  background: rgba(227, 27, 35, 0.15);
+  color: var(--kastle-red);
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/* ── Image folder button ────────────────────────────────────── */
+.image-folder-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1px solid rgba(166, 166, 166, 0.3);
+  color: var(--kastle-gray);
+  font-size: 0.78rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+
+.image-folder-btn:hover {
+  border-color: var(--kastle-red);
+  color: var(--kastle-red);
+}
+
+.image-folder-btn.has-images {
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #16a34a;
+}
+
+.image-folder-btn.has-images:hover {
+  border-color: #16a34a;
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.image-folder-count {
+  font-weight: 700;
+}
+
+/* ── Reset button ───────────────────────────────────────────── */
+.reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1px solid rgba(166, 166, 166, 0.3);
+  color: var(--kastle-gray);
+  font-size: 0.78rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+
+.reset-btn:hover {
+  background: var(--kastle-red);
+  border-color: var(--kastle-red);
+  color: #FFF;
+}
